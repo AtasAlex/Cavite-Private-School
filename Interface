@@ -1,0 +1,81 @@
+import streamlit as st
+
+# ---------------------------
+# App Configuration
+# ---------------------------
+st.set_page_config(page_title="School Records", layout="wide")
+st.title("School Records Management System")
+
+# ---------------------------
+# Login using Streamlit Secrets
+# ---------------------------
+if "login" not in st.session_state:
+    st.session_state.login = False
+
+if not st.session_state.login:
+    st.subheader("Login")
+    username = st.text_input("Username")
+    password = st.text_input("Password", type="password")
+    if st.button("Login"):
+        if username == st.secrets["USERNAME"] and password == st.secrets["PASSWORD"]:
+            st.session_state.login = True
+            st.success("Login successful!")
+        else:
+            st.error("Invalid username or password")
+    st.stop()  # Stop app until login succeeds
+
+# ---------------------------
+# Tabs Interface
+# ---------------------------
+tabs = ["Permit", "Special Order", "Tuition Fee", "Closure", "Record of Complain"]
+selected_tab = st.tabs(tabs)
+
+# ---------------------------
+# Permit Tab
+# ---------------------------
+with selected_tab[0]:
+    st.header("Permit")
+    st.write("Add or view permits here.")
+    st.text_input("Permit ID")
+    st.text_area("Details")
+    st.button("Submit Permit")
+
+# ---------------------------
+# Special Order Tab
+# ---------------------------
+with selected_tab[1]:
+    st.header("Special Order")
+    st.write("Add or view special orders here.")
+    st.text_input("Order ID")
+    st.text_area("Order Details")
+    st.button("Submit Order")
+
+# ---------------------------
+# Tuition Fee Tab
+# ---------------------------
+with selected_tab[2]:
+    st.header("Tuition Fee")
+    st.write("Manage tuition fees here.")
+    st.text_input("Student ID")
+    st.number_input("Amount", min_value=0)
+    st.button("Submit Payment")
+
+# ---------------------------
+# Closure Tab
+# ---------------------------
+with selected_tab[3]:
+    st.header("Closure")
+    st.write("Manage school closures here.")
+    st.date_input("Closure Date")
+    st.text_area("Reason")
+    st.button("Submit Closure")
+
+# ---------------------------
+# Record of Complain Tab
+# ---------------------------
+with selected_tab[4]:
+    st.header("Record of Complain")
+    st.write("Log or view complaints here.")
+    st.text_input("Complain ID")
+    st.text_area("Complain Details")
+    st.button("Submit Complain")
